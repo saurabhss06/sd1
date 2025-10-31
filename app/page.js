@@ -1,45 +1,225 @@
-'use client'
+'use client';
 
-import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
+import { Monitor, Smartphone, ShoppingCart, TrendingUp, Star, ArrowRight, CheckCircle2 } from "lucide-react";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await fetch('/api/');
-      const data = await response.json();
-      console.log(data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+export default function Home() {
+  const services = [
+    {
+      icon: Monitor,
+      title: "Web Design",
+      description: "Beautiful, modern websites that captivate your audience and drive conversions."
+    },
+    {
+      icon: Smartphone,
+      title: "Web App Development",
+      description: "Custom web applications built with cutting-edge technology for your business needs."
+    },
+    {
+      icon: ShoppingCart,
+      title: "E-Commerce Solutions",
+      description: "Full-featured online stores that help you sell products and grow your business."
+    },
+    {
+      icon: TrendingUp,
+      title: "Digital Transformation",
+      description: "Transform your offline business into a thriving online presence."
     }
-  };
+  ];
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const testimonials = [
+    {
+      name: "Rajesh Kumar",
+      company: "TechStart Solutions",
+      text: "Shreeja Digital transformed our outdated website into a modern, user-friendly platform. Our online inquiries increased by 200%!",
+      rating: 5
+    },
+    {
+      name: "Priya Sharma",
+      company: "StyleHub Boutique",
+      text: "The e-commerce solution they built for us was exactly what we needed. Sales have doubled in just 3 months!",
+      rating: 5
+    },
+    {
+      name: "Amit Patel",
+      company: "GreenLeaf Organics",
+      text: "Professional team, excellent communication, and outstanding results. Highly recommend their services!",
+      rating: 5
+    }
+  ];
+
+  const stats = [
+    { number: "100+", label: "Projects Completed" },
+    { number: "50+", label: "Happy Clients" },
+    { number: "5+", label: "Years Experience" },
+    { number: "24/7", label: "Support Available" }
+  ];
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" alt="Emergent" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+    <div className="flex flex-col">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-primary via-primary to-secondary text-white py-20 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl mx-auto text-center animate-fade-in">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 font-heading">
+              Transforming Offline Businesses Into Online Success
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 text-blue-100">
+              Professional web design and development services that help your business thrive in the digital world.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/contact">
+                <Button size="lg" className="bg-white text-primary hover:bg-blue-50 text-lg px-8 py-6 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                  Get Your Website Today
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+              <Link href="/services">
+                <Button size="lg" variant="outline" className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-6 rounded-lg transition-all duration-300">
+                  Explore Services
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-background to-transparent"></div>
+      </section>
 
-function App() {
-  return (
-    <div className="App">
-      <Home />
+      {/* Stats Section */}
+      <section className="py-12 bg-accent">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-2 font-heading">{stat.number}</div>
+                <div className="text-sm md:text-base text-muted-foreground">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-primary font-heading">Who We Are</h2>
+            <p className="text-lg text-muted-foreground">
+              Shreeja Digital Technology specializes in designing and developing professional websites and web applications. 
+              We help businesses transition from offline to online, creating custom digital solutions that drive growth and success.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <Card className="border-2 hover:border-primary transition-all duration-300 hover:shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2 font-heading">Expert Team</h3>
+                <p className="text-muted-foreground">Skilled professionals with years of experience in web development.</p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 hover:border-primary transition-all duration-300 hover:shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="h-6 w-6 text-secondary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2 font-heading">Custom Solutions</h3>
+                <p className="text-muted-foreground">Tailored websites and applications built specifically for your business.</p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 hover:border-primary transition-all duration-300 hover:shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2 font-heading">Proven Results</h3>
+                <p className="text-muted-foreground">Track record of successful projects and satisfied clients.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 bg-accent">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-primary font-heading">Our Services</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive digital solutions to help your business succeed online
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <Card key={index} className="border-2 hover:border-primary transition-all duration-300 hover:shadow-xl hover:-translate-y-2 bg-white">
+                  <CardContent className="p-6">
+                    <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center mb-4 shadow-lg">
+                      <Icon className="h-8 w-8 text-white" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-3 font-heading">{service.title}</h3>
+                    <p className="text-muted-foreground mb-4">{service.description}</p>
+                    <Link href="/services" className="text-primary hover:text-secondary font-medium inline-flex items-center transition-colors">
+                      Learn more <ArrowRight className="ml-1 h-4 w-4" />
+                    </Link>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-primary font-heading">What Our Clients Say</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Don't just take our word for it - hear from our satisfied clients
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="border-2 hover:border-secondary transition-all duration-300 hover:shadow-lg bg-white">
+                <CardContent className="p-6">
+                  <div className="flex mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <p className="text-muted-foreground mb-4 italic">"{testimonial.text}"</p>
+                  <div className="border-t pt-4">
+                    <p className="font-semibold font-heading">{testimonial.name}</p>
+                    <p className="text-sm text-muted-foreground">{testimonial.company}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 font-heading">Ready to Transform Your Business?</h2>
+          <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
+            Let's discuss how we can help you build a powerful online presence
+          </p>
+          <Link href="/contact">
+            <Button size="lg" className="bg-white text-primary hover:bg-blue-50 text-lg px-8 py-6 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+              Get Started Today
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
-
-export default App;
