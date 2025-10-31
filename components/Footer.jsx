@@ -60,10 +60,14 @@ const Footer = () => {
           <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
             <h3 className="font-heading font-semibold text-white mb-4">{t('footer.services')}</h3>
             <ul className="space-y-2">
-              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 inline-block">{t('home.webDesign')}</li>
-              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 inline-block">{t('home.webAppDev')}</li>
-              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 inline-block">{t('home.ecommerce')}</li>
-              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 inline-block">{t('home.digitalTransform')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.webDesign')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.webAppDev')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.ecommerce')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.digitalTransform')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.responsive')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.database')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.cloud')}</li>
+              <li className="text-sm hover:text-secondary transition-colors duration-300 hover:translate-x-1 block">{t('services.security')}</li>
             </ul>
           </div>
 
